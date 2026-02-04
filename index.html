@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Mail</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Allura&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  height:100vh;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      #f5f0e8,
+      #f5f0e8 2px,
+      #f2ede5 2px,
+      #f2ede5 4px
+    );
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+/* ---------- COMMON ---------- */
+.page{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  transition:.8s ease;
+}
+.hidden{opacity:0;pointer-events:none}
+
+/* ---------- TITLE ---------- */
+.title h1{
+  font-family:'Playfair Display',serif;
+  letter-spacing:4px;
+}
+.title p{
+  font-family:'Allura',cursive;
+  color:#b11226;
+  font-size:26px;
+}
+
+/* ---------- ENVELOPE ---------- */
+.envelope{
+  width:340px;
+  height:240px;
+  background:#b11226;
+  border-radius:10px;
+  box-shadow:0 35px 60px rgba(0,0,0,.35);
+  position:relative;
+  cursor:pointer;
+}
+.flap{
+  position:absolute;
+  inset:0;
+  background:#c4162d;
+  clip-path:polygon(0 0,100% 0,50% 55%);
+  transform-origin:top;
+  transition:.8s ease;
+}
+.envelope.open .flap{
+  transform:rotateX(180deg);
+}
+
+/* ---------- CARD ---------- */
+.card{
+  width:320px;
+  height:220px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      #f3eadf,
+      #f3eadf 2px,
+      #efe4d7 2px,
+      #efe4d7 4px
+    );
+  border-radius:6px;
+  box-shadow:0 20px 45px rgba(0,0,0,.25);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  animation:pop .6s ease;
+}
+@keyframes pop{
+  from{transform:scale(.9);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+.card small{
+  font-family:'Allura',cursive;
+  font-size:22px;
+}
+.card h2{
+  font-family:'Allura',cursive;
+  font-size:42px;
+}
+
+.btn{
+  margin-top:18px;
+  padding:10px 28px;
+  background:#b11226;
+  color:white;
+  border-radius:4px;
+  font-family:'Playfair Display',serif;
+  cursor:pointer;
+}
+
+/* ---------- GIFT ---------- */
+.panel{
+  width:220px;
+  height:130px;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      #ff9eb5,
+      #ff9eb5 6px,
+      #ffb7c8 6px,
+      #ffb7c8 12px
+    );
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+.panel::before{
+  content:"♥";
+  color:white;
+  font-size:46px;
+}
+
+/* ---------- FINAL ---------- */
+.invite h1,.invite p{
+  font-family:'Allura',cursive;
+  color:#b11226;
+  text-align:center;
+}
+.invite h1{font-size:56px}
+.invite p{font-size:34px;line-height:1.6}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page" id="p1">
+  <div class="title">
+    <h1>LOVE MAIL</h1>
+    <p>click the envelope to open</p>
+  </div>
+  <div class="envelope" id="env">
+    <div class="flap"></div>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page hidden" id="p2">
+  <div class="card">
+    <small>to the love of my life</small>
+    <h2>OZOZ</h2>
+    <div class="btn" onclick="go(3)">Continue</div>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page hidden" id="p3">
+  <div class="card">
+    <h2>happy valentines<br>habeby</h2>
+    <div class="btn" onclick="go(4)">Continue</div>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page hidden" id="p4">
+  <div class="card">
+    <h2>Surprise gifts<br>for you</h2>
+    <div class="panel" onclick="go(5)"></div>
+  </div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page hidden invite" id="p5">
+  <h1>You are invited</h1>
+  <p>
+    to a Valentine Date Night<br><br>
+    14 / 2 / 2026<br><br>
+    Arigato Sushi Grill
+  </p>
+</div>
+
+<script>
+const env=document.getElementById("env")
+env.onclick=()=>{
+  env.classList.add("open")
+  setTimeout(()=>go(2),600)
+}
+
+function go(n){
+  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"))
+  document.getElementById("p"+n).classList.remove("hidden")
+}
+</script>
+
+</body>
+</html>
